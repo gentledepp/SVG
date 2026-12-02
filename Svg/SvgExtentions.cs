@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Globalization;
 using Svg.Interfaces;
 using Svg.Interfaces.Xml;
 
@@ -51,7 +50,6 @@ namespace Svg
         {
             var result = "";
 
-            using (var c = SvgEngine.Resolve<ICultureHelper>().UsingCulture(CultureInfo.InvariantCulture))
             using (StringWriter str = new StringWriter())
             {
                 using (IXmlTextWriter xml = SvgEngine.Factory.CreateXmlTextWriter(str))

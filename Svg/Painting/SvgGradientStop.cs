@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Text;
 
@@ -84,7 +85,7 @@ namespace Svg
         public float GetOpacity()
         {
             var opacity = this.Opacity;
-            return string.IsNullOrEmpty(opacity) ? 1.0f : float.Parse(opacity);
+            return string.IsNullOrEmpty(opacity) ? 1.0f : float.Parse(opacity, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture);
         }
 
         /// <summary>

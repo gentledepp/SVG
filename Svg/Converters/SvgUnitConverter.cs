@@ -70,7 +70,7 @@ namespace Svg.Converters
                 return new SvgUnit(val);
             }
 
-            switch (unit.Substring(identifierIndex).Trim().ToLower())
+            switch (unit.Substring(identifierIndex).Trim().ToLowerInvariant())
             {
                 case "mm":
                     return new SvgUnit(SvgUnitType.Millimeter, val);

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -292,11 +291,7 @@ namespace Svg.Converters
 
             if (paths != null)
             {
-                var curretCulture = CultureInfo.CurrentCulture;
-                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
-                var s = string.Join(" ", paths.Select(p => p.ToString()).ToArray());
-                CultureInfo.DefaultThreadCurrentCulture = curretCulture;
-                return s;
+                return string.Join(" ", paths.Select(p => p.ToString()).ToArray());
             }
 
             return null;

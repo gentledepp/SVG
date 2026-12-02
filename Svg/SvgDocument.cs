@@ -6,7 +6,6 @@ using System.Xml;
 using System.Linq;
 using ExCSS;
 using Svg.Css;
-using System.Globalization;
 using Svg.Document_Structure;
 using Svg.Platform;
 using Svg.Interfaces;
@@ -775,14 +774,6 @@ namespace Svg
 
             return m.TransformRectangle(documentSize);
 
-        }
-
-        public override void Write(IXmlTextWriter writer)
-        {
-            using (var c = SvgEngine.Resolve<ICultureHelper>().UsingCulture(CultureInfo.InvariantCulture))
-            {
-                base.Write(writer);
-            }
         }
 
         public void Write(Stream stream)

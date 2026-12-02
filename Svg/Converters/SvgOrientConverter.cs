@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using Svg.Converters.Svg;
 
 namespace Svg.Converters
@@ -23,7 +24,7 @@ namespace Svg.Converters
                     return (new SvgOrient() { IsAuto = true });
                 default:
                     float fTmp = float.MinValue;
-                    if (!float.TryParse(value.ToString(), out fTmp))
+                    if (!float.TryParse(value.ToString(), NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out fTmp))
                         throw new ArgumentOutOfRangeException("value must be a valid float.");
                     return (new SvgOrient(fTmp));
             }

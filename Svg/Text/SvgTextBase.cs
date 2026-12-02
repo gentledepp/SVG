@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Linq;
@@ -185,7 +186,7 @@ namespace Svg
                     _rotate = value;
                     Attributes["rotate"] = value;
                     _rotations.Clear();
-                    _rotations.AddRange(from r in _rotate.Split(new char[] { ',', ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries) select float.Parse(r));
+                    _rotations.AddRange(from r in _rotate.Split(new char[] { ',', ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries) select float.Parse(r, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture));
                     IsPathDirty = true;
                     OnAttributeChanged(new AttributeEventArgs("rotate", value, oldValue));
                 }
