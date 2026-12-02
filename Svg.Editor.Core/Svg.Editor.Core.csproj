@@ -4,9 +4,11 @@
     <AssemblyName>Svg.Editor</AssemblyName>
     <DefaultLanguage>en-US</DefaultLanguage>
     <TargetFramework>net10.0</TargetFramework>
-	  <Version>3.2.0-optiq12</Version>
+	  <Version>3.2.0-optiq13</Version>
 	  <LangVersion>latest</LangVersion>
 	  <PackageReleaseNotes>
+	   	  #3.2.0-optiq13
+		  Parsing and writing no longer switch the process-wide culture (mixed decimal separators on other threads); all SVG numbers are parsed and written culture-invariant
 	   	  #3.2.0-optiq12
 		  Fixed action sheet returning the wrong item on touch and selecting while scrolling
 		  #3.2.0-optiq11

@@ -1,6 +1,7 @@
 using Svg.DataTypes;
 using System.ComponentModel;
 using System;
+using System.Globalization;
 
 namespace Svg
 {
@@ -78,7 +79,7 @@ namespace Svg
 			if (this.IsAuto)
 				return "auto";
 			else
-				return this.Angle.ToString();
+				return this.Angle.ToString(CultureInfo.InvariantCulture);
         }
 
 		///// <summary>

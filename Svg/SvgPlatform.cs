@@ -30,7 +30,6 @@ namespace Svg
                 SvgEngine.RegisterSingleton<IMarshal>(() => new SvgMarshal());
                 SvgEngine.RegisterSingleton<ISvgElementAttributeProvider>(
                     () => new SvgElementAttributeProvider());
-                SvgEngine.RegisterSingleton<ICultureHelper>(() => new CultureHelper());
                 SvgEngine.RegisterSingleton<ILogger>(() => new DefaultLogger());
                 SvgEngine.RegisterSingleton<ICharConverter>(() => new SvgCharConverter());
                 SvgEngine.Register<IWebRequest>(() => new WebRequestSvc());

@@ -1,5 +1,6 @@
 using Svg.Interfaces;
 using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.Linq;
 using Svg.Transforms;
@@ -564,7 +565,7 @@ namespace Svg
                 if (!string.IsNullOrEmpty(clip) && clip.StartsWith("rect("))
                 {
                     clip = clip.Trim();
-                    var offsets = (from o in clip.Substring(5, clip.Length - 6).Split(',') select float.Parse(o.Trim()))
+                    var offsets = (from o in clip.Substring(5, clip.Length - 6).Split(',') select float.Parse(o.Trim(), NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture))
                         .ToList();
                     var bounds = this.Bounds;
                     var clipRect = RectangleF.Create(bounds.Left + offsets[3], bounds.Top + offsets[0],

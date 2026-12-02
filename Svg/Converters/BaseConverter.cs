@@ -61,6 +61,8 @@ namespace Svg.Converters
 
             public virtual string ConvertToString(object value)
             {
+                if (value is IFormattable formattable)
+                    return formattable.ToString(null, CultureInfo.InvariantCulture);
                 return value?.ToString();
             }
         }
@@ -162,7 +164,7 @@ namespace Svg.Converters
                     //SVG attributes should be camelCase.
                     string stringValue = ((T)value).ToString();
 
-                    stringValue = string.Format("{0}{1}", stringValue[0].ToString().ToLower(), stringValue.Substring(1));
+                    stringValue = string.Format("{0}{1}", stringValue[0].ToString().ToLowerInvariant(), stringValue.Substring(1));
 
                     return stringValue;
                 }
