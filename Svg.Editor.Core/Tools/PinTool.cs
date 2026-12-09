@@ -251,7 +251,8 @@ namespace Svg.Editor.Tools
             }
         }
 
-        private void ChangePinSize(SvgElement previousGroup, PinSize newSize)
+        /// <summary>Resizes one pin and puts it on top; registers nothing to undo.</summary>
+        protected void ChangePinSize(SvgElement previousGroup, PinSize newSize)
         {
             var oldFill = (SvgColourServer)previousGroup.Children[0].Fill;
             var oldStroke = (SvgColourServer)previousGroup.Children[0].Stroke;

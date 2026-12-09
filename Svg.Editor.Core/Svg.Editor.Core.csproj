@@ -4,9 +4,11 @@
     <AssemblyName>Svg.Editor</AssemblyName>
     <DefaultLanguage>en-US</DefaultLanguage>
     <TargetFramework>net10.0</TargetFramework>
-	  <Version>3.2.0-optiq13</Version>
+	  <Version>3.2.0-optiq14</Version>
 	  <LangVersion>latest</LangVersion>
 	  <PackageReleaseNotes>
+	   	  #3.2.0-optiq14
+		  Added the canvas editor's tools (crop, pan, pin with resizing, polyline, selection, shapes, text) and its gesture recognizer, moved here from the Filler; PinTool.ChangePinSize is protected
 	   	  #3.2.0-optiq13
 		  Parsing and writing no longer switch the process-wide culture (mixed decimal separators on other threads); all SVG numbers are parsed and written culture-invariant
 	   	  #3.2.0-optiq12
